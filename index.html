@@ -142,13 +142,12 @@ body{
 @keyframes spin{to{transform:rotate(360deg)}}
 
 /* ---------- 9 photos ---------- */
-.photobook{width:min(92vw,880px);padding:22px;max-height:calc(100vh - 146px);overflow:hidden;display:flex;flex-direction:column}
+.photobook{width:min(92vw,880px);padding:22px;max-height:calc(100vh - 146px);overflow-y:auto}
 .pg-title{font-family:"Press Start 2P";font-size:11px;text-align:right;color:#4a3630;margin:0 0 14px}
 .pg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;flex:1;min-height:0}
-.polar{min-height:0;overflow:hidden}
-.polar img{height:calc(100% - 0px)}
+
 .polar{padding:8px 8px 22px;box-shadow:3px 3px 0 rgba(42,26,26,.35);position:relative}
-.polar img{width:100%;height:100%;aspect-ratio:7/5;object-fit:cover;display:block}
+.polar img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
 .polar em{position:absolute;bottom:4px;left:0;right:0;text-align:center;font-style:normal;
   font-family:"VT323";font-size:18px;color:#5a463c}
 .pg-foot{margin:16px 0 0;font-family:"VT323";font-size:19px;color:#5a463c}
@@ -520,7 +519,7 @@ function startType(){
     typed += 1;
     el.textContent = LETTER.slice(0, typed);
     if (typed >= LETTER.length) clearInterval(typerTimer);
-  }, 34);
+  }, 22);
 }
 
 /* ---------- confetti ---------- */
