@@ -33,7 +33,7 @@ body{
 .screen{position:fixed;inset:0;display:grid;place-items:center;
   opacity:0;pointer-events:none;transition:opacity .5s ease;z-index:1}
 .screen.live{opacity:1;pointer-events:auto}
-#s-wish,#s-sure{padding-top:66px}
+#s-wish,#s-sure{padding-top:0}
 
 /* ---------- envelope ---------- */
 #s-env{background:var(--cream)}
@@ -45,7 +45,7 @@ body{
 @keyframes float{0%,100%{transform:translateY(0) rotate(-1.4deg)}50%{transform:translateY(-12px) rotate(1.2deg)}}
 .hint{position:absolute;bottom:12%;left:50%;transform:translateX(-50%);
   margin:0;font:700 13px/1 Nunito,sans-serif;letter-spacing:.16em;
-  text-transform:uppercase;color:#8B7765;animation:breathe 3s ease-in-out infinite}
+  text-transform:uppercase;color:#7D6753;animation:breathe 3s ease-in-out infinite}
 @keyframes breathe{0%,100%{opacity:.6}50%{opacity:1}}
 
 /* ---------- collage ---------- */
@@ -73,7 +73,7 @@ body{
 .dim{position:absolute;inset:0;background:rgba(60,35,25,.3);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
 .card{position:relative;width:min(91vw,430px);background:#FBF4E8;
   border:2.5px solid var(--maroon);border-radius:24px;
-  padding:42px 24px 26px;text-align:center;margin-top:14px;
+  padding:42px 24px 26px;text-align:center;
   box-shadow:0 26px 60px rgba(50,20,10,.3);
   animation:pop .5s cubic-bezier(.2,1.4,.4,1) both}
 @keyframes pop{from{transform:scale(.9) translateY(14px);opacity:0}to{transform:none;opacity:1}}
@@ -89,7 +89,7 @@ body{
 .cake{width:112px;height:auto;display:block;margin:0 auto 4px}
 
 /* ---------- sure card (stacked) ---------- */
-.stack{position:relative;width:min(91vw,430px);margin-top:14px}
+.stack{position:relative;width:min(91vw,430px)}
 .stack .ghost{position:absolute;inset:0;border-radius:24px;background:#FBF4E8;
   border:2.5px solid var(--maroon);opacity:.5}
 .stack .ghost.g1{transform:translate(9px,-9px) rotate(1.6deg)}
@@ -100,7 +100,7 @@ body{
   transition:transform .3s cubic-bezier(.2,1.5,.4,1);animation:beat 1.6s ease-in-out infinite}
 .heartbtn:hover{transform:scale(1.14)}
 @keyframes beat{0%,100%{box-shadow:0 10px 24px rgba(200,90,120,.35)}50%{box-shadow:0 10px 34px rgba(200,90,120,.75)}}
-.tiny{display:block;margin:16px auto 0;background:none;border:0;color:#8a6f60;
+.tiny{display:block;margin:16px auto 0;background:none;border:0;color:#7D6753;
   font:700 14px/1 Nunito,sans-serif;cursor:pointer;text-decoration:underline}
 
 /* ---------- final scene ---------- */
@@ -164,6 +164,7 @@ body{
   pointer-events:none;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(112vh) rotate(760deg)}}
 
+@media (max-height:560px){#s-wish,#s-sure{padding-top:58px}}
 @media (max-width:480px){
   #ptitle{font-size:12px}
   .reveal{bottom:15%;padding:13px 22px}
@@ -179,7 +180,7 @@ body{
 <!-- 1 · envelope -->
 <section class="screen live" id="s-env">
   <div class="envwrap" id="envwrap">
-    <img class="env" src="assets/envelope.png" alt="a sealed envelope">
+    <img class="env" src="assets/envelope_t.png" alt="a sealed envelope">
   </div>
   <p class="hint">tap the envelope</p>
 </section>
@@ -308,21 +309,21 @@ body{
     <g class="float2">
       <ellipse cx="196" cy="246" rx="30" ry="38" fill="#F08FA8"/>
       <rect x="188" y="280" width="16" height="10" fill="#D8738D"/>
-      <path d="M196 290 C204 344 188 384 196 434"
+      <path d="M196 290 C204 348 188 444 196 494"
             stroke="#C98A96" stroke-width="3" fill="none"/>
       <rect x="182" y="226" width="7" height="16" fill="#fff" opacity=".45"/>
     </g>
     <g class="float1">
       <ellipse cx="500" cy="150" rx="32" ry="40" fill="#3FA9A0"/>
       <rect x="492" y="186" width="16" height="10" fill="#2E8B82"/>
-      <path d="M500 196 C508 250 492 290 500 340"
+      <path d="M500 196 C508 254 492 352 500 400"
             stroke="#5E8D86" stroke-width="3" fill="none"/>
       <rect x="486" y="130" width="7" height="16" fill="#fff" opacity=".45"/>
     </g>
     <g class="float3">
       <ellipse cx="1112" cy="232" rx="30" ry="38" fill="#9B7FB5"/>
       <rect x="1104" y="266" width="16" height="10" fill="#7D6299"/>
-      <path d="M1112 276 C1120 330 1104 370 1112 420"
+      <path d="M1112 276 C1120 334 1104 430 1112 480"
             stroke="#9E8BB0" stroke-width="3" fill="none"/>
       <rect x="1098" y="212" width="7" height="16" fill="#fff" opacity=".45"/>
     </g>
@@ -344,7 +345,7 @@ body{
     </g>
 
     <!-- banners -->
-    <g>
+    <g transform="translate(0,18)">
       <g transform="rotate(-2 640 202.0)">
         <rect x="413.0" y="164" width="470" height="92" rx="6" fill="#5B3B32" opacity=".22"/>
         <rect x="405.0" y="156" width="470" height="92" rx="6" fill="#F3D98A" stroke="#5B3B32" stroke-width="6"/>
