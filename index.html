@@ -1,222 +1,258 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>happy birthday, ami!</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Silkscreen:wght@400;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --cream:#EFE5D3;
-  --ink:#33261F;
-  --maroon:#7A2E2A;
-  --green:#1E3A2B;
-  --pink:#F0A7B6;
-  --purple:#9B7FB5;
-  --gold:#E8B84B;
-  --sky:#A9DCEB;
+  --cream:#EFE2D4;
+  --paper:#F5F0E6;
+  --maroon:#6E1A26;
+  --ink:#2A1A1A;
+  --line:#2A1A1A;
+  --pink:#F7C6D8;
+  --hotpink:#E85A8A;
+  --green:#1F3A2E;
+  --teal:#8FCBD6;
+  --gold:#EFE6D2;
 }
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
 body{
-  background:var(--cream);
-  color:var(--ink);
-  font-family:Nunito,system-ui,-apple-system,"Segoe UI",sans-serif;
-  overflow:hidden;
-  -webkit-tap-highlight-color:transparent;
-  user-select:none;
+  background:var(--cream);color:var(--ink);overflow:hidden;
+  font-family:"VT323",ui-monospace,monospace;
+  -webkit-tap-highlight-color:transparent;user-select:none;
 }
+.pix{font-family:"Press Start 2P",ui-monospace,monospace}
+.silk{font-family:"Silkscreen",ui-monospace,monospace}
+.script{font-family:"Caveat",cursive}
 
 /* ---------- screens ---------- */
-.screen{position:fixed;inset:0;display:grid;place-items:center;
-  opacity:0;pointer-events:none;transition:opacity .5s ease;z-index:1}
-.screen.live{opacity:1;pointer-events:auto}
-#s-wish,#s-sure{padding-top:0}
+.screen{position:fixed;inset:0;display:none;place-items:center;z-index:1}
+.screen.on{display:grid}
+.fade{animation:fadein .35s ease both}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
 
-/* ---------- envelope ---------- */
-#s-env{background:var(--cream)}
-.envwrap{animation:float 4.2s ease-in-out infinite;cursor:pointer;
-  filter:drop-shadow(0 16px 22px rgba(120,90,60,.16));
-  transition:transform .45s ease,opacity .45s ease;
-  margin-top:-6vh}
-.env{display:block;width:min(52vw,300px);height:auto}
-@keyframes float{0%,100%{transform:translateY(0) rotate(-1.4deg)}50%{transform:translateY(-12px) rotate(1.2deg)}}
-.hint{position:absolute;bottom:12%;left:50%;transform:translateX(-50%);
-  margin:0;font:700 13px/1 Nunito,sans-serif;letter-spacing:.16em;
-  text-transform:uppercase;color:#7D6753;animation:breathe 3s ease-in-out infinite}
-@keyframes breathe{0%,100%{opacity:.6}50%{opacity:1}}
+/* ---------- 1 envelope ---------- */
+#s-intro{background:var(--cream)}
+.envwrap{position:relative;cursor:pointer;display:grid;place-items:center;gap:26px}
+.envimg{width:min(46vw,300px);filter:drop-shadow(0 10px 12px rgba(120,80,50,.22));
+  animation:bob 4.5s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-8px) rotate(1deg)}}
+.env-open{position:absolute;top:0;left:50%;transform:translateX(-50%);
+  opacity:0;transition:opacity .35s ease;width:min(46vw,300px)}
+.envwrap.open .env-closed{opacity:0;transition:opacity .3s ease}
+.envwrap.open .env-open{opacity:1}
+.tapopen{position:absolute;bottom:16%;left:50%;transform:translateX(-50%);
+  font-family:"Caveat",cursive;font-size:clamp(20px,3.4vw,30px);color:#B0657A;
+  letter-spacing:.02em;animation:breathe 2.8s ease-in-out infinite}
+@keyframes breathe{0%,100%{opacity:.55}50%{opacity:1}}
 
-/* ---------- collage ---------- */
-#s-collage{overflow:hidden}
-.collage{position:absolute;inset:0;background:url("assets/collage.jpg") center/cover no-repeat;
-  clip-path:circle(0% at 50% 50%);
-  transition:clip-path 1.9s cubic-bezier(.22,.75,.25,1);
-  transform:scale(1.03)}
-#s-collage.ready .collage{clip-path:circle(140% at 50% 50%)}
-#s-collage::after{content:"";position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(ellipse at 50% 80%,rgba(70,35,20,.42),rgba(70,35,20,0) 58%);
-  opacity:0;transition:opacity .8s ease 1.2s}
-#s-collage.ready::after{opacity:1}
-.reveal{position:absolute;left:50%;bottom:12%;transform:translateX(-50%);
-  padding:14px 26px;border:0;border-radius:999px;cursor:pointer;
-  background:rgba(255,252,246,.96);color:#5c4335;
-  font:700 14.5px/1 Nunito,sans-serif;
-  box-shadow:0 0 0 6px rgba(255,255,255,.16),0 14px 30px rgba(60,25,15,.35);
-  opacity:0;transition:opacity .6s ease .2s;
-  animation:pulse 2.6s ease-in-out infinite 1.4s;z-index:2}
-#s-collage.ready .reveal{opacity:1}
-@keyframes pulse{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.05)}}
+/* ---------- 2 bouquet ---------- */
+#s-bouquet{overflow:hidden;background:var(--cream)}
+.bouquet{position:absolute;inset:0;background:url("assets/collage.jpg") center/cover no-repeat;
+  transform:scale(.06);border-radius:50%;
+  transition:transform 2.4s cubic-bezier(.2,.7,.2,1),border-radius 2.4s ease}
+#s-bouquet.grow .bouquet{transform:scale(1.06);border-radius:0}
+.reveal{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);
+  opacity:0;transition:opacity .5s ease .3s;z-index:3;
+  font-family:"Press Start 2P";font-size:10px;letter-spacing:1px;
+  background:#FFFDF8;color:#4a3630;border:0;border-radius:999px;
+  padding:14px 22px;cursor:pointer;box-shadow:0 6px 0 rgba(60,40,30,.25)}
+#s-bouquet.grow .reveal{opacity:1}
+#s-bouquet::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 84%,rgba(60,25,15,.5),rgba(60,25,15,0) 60%)}
 
-/* ---------- modal overlay ---------- */
-.dim{position:absolute;inset:0;background:rgba(60,35,25,.3);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
-.card{position:relative;width:min(91vw,430px);background:#FBF4E8;
-  border:2.5px solid var(--maroon);border-radius:24px;
-  padding:42px 24px 26px;text-align:center;
-  box-shadow:0 26px 60px rgba(50,20,10,.3);
-  animation:pop .5s cubic-bezier(.2,1.4,.4,1) both}
-@keyframes pop{from{transform:scale(.9) translateY(14px);opacity:0}to{transform:none;opacity:1}}
-.bunting{position:absolute;top:-26px;left:50%;transform:translateX(-50%);
-  width:min(316px,84%);height:auto;overflow:visible}
-.card h2{margin:8px 0 22px;font:800 clamp(19px,4.6vw,23px)/1.35 Nunito,sans-serif;color:#4a2b22}
-.row{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap}
-.btn{border-radius:999px;padding:13px 30px;font:700 15px/1 Nunito,sans-serif;cursor:pointer;
-  border:2px solid var(--maroon);transition:transform .25s ease,background .2s ease}
-.btn.primary{background:var(--maroon);color:#FBF4E8}
-.btn.ghost{background:transparent;color:var(--maroon)}
-.btn.primary:hover{background:#8f3a34}
-.cake{width:112px;height:auto;display:block;margin:0 auto 4px}
+/* ---------- windows ---------- */
+.win{background:var(--paper);border:2px solid var(--line);
+  box-shadow:6px 6px 0 rgba(42,26,26,.28)}
+.win-bar{background:var(--maroon);color:#F3E9DC;height:28px;
+  display:flex;align-items:center;justify-content:space-between;padding:0 5px 0 8px}
+.win-bar .ttl{font-family:"Press Start 2P";font-size:8px;letter-spacing:.5px}
+.wc{display:flex;gap:4px}
+.wc i{width:14px;height:14px;background:#E8E0D0;border:1px solid var(--line);
+  color:var(--ink);font-style:normal;font-size:10px;line-height:12px;text-align:center;
+  cursor:pointer;font-family:monospace}
+.win-body{padding:20px;border-top:2px solid var(--line)}
 
-/* ---------- sure card (stacked) ---------- */
-.stack{position:relative;width:min(91vw,430px)}
-.stack .ghost{position:absolute;inset:0;border-radius:24px;background:#FBF4E8;
-  border:2.5px solid var(--maroon);opacity:.5}
-.stack .ghost.g1{transform:translate(9px,-9px) rotate(1.6deg)}
-.stack .ghost.g2{transform:translate(-8px,-6px) rotate(-1.4deg);opacity:.3}
-.heartbtn{width:74px;height:74px;border-radius:50%;border:0;cursor:pointer;
-  background:var(--pink);color:#fff;font-size:30px;line-height:1;
-  display:grid;place-items:center;box-shadow:0 10px 24px rgba(200,90,120,.45);
-  transition:transform .3s cubic-bezier(.2,1.5,.4,1);animation:beat 1.6s ease-in-out infinite}
-.heartbtn:hover{transform:scale(1.14)}
-@keyframes beat{0%,100%{box-shadow:0 10px 24px rgba(200,90,120,.35)}50%{box-shadow:0 10px 34px rgba(200,90,120,.75)}}
-.tiny{display:block;margin:16px auto 0;background:none;border:0;color:#7D6753;
-  font:700 14px/1 Nunito,sans-serif;cursor:pointer;text-decoration:underline}
+/* ---------- 3/4 modals ---------- */
+.dim{position:absolute;inset:0;background:rgba(60,40,30,.35);backdrop-filter:blur(6px)}
+.stack{position:relative;display:grid;place-items:center}
+.win.back{position:absolute;width:min(92vw,520px);height:300px;transform:translate(-18px,-16px);opacity:.9}
+.win.mid{position:absolute;width:min(92vw,520px);height:300px;transform:translate(-9px,-8px);opacity:.95}
+.win.front{position:relative;width:min(92vw,520px)}
+.modal-body{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:center}
+.modal-body img{width:100%;image-rendering:pixelated}
+.modal-body p{margin:0;font-family:"VT323";font-size:23px;line-height:1.15;color:#2a2a2a}
+.modal-actions{display:flex;justify-content:space-around;gap:16px;margin-top:18px}
+.pxbtn{font-family:"Press Start 2P";font-size:9px;background:var(--gold);color:#2a1a1a;
+  border:2px solid var(--line);padding:11px 18px;min-width:118px;cursor:pointer;
+  box-shadow:2px 2px 0 rgba(42,26,26,.55)}
+.pxbtn:active{transform:translate(2px,2px);box-shadow:none}
+.pxbtn.sm{min-width:0;padding:8px 12px;font-size:8px}
 
-/* ---------- final scene ---------- */
-#s-final{background:var(--sky);overflow:hidden;z-index:2}
-.pixel{position:absolute;inset:0;width:100%;height:100%}
-.pixel text{font-family:"Press Start 2P",ui-monospace,monospace;letter-spacing:-1px}
-.float1{animation:sway 5.4s ease-in-out infinite}
-.float2{animation:sway 6.6s ease-in-out infinite .6s}
-.float3{animation:sway 7.4s ease-in-out infinite 1.2s}
-@keyframes sway{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-14px) rotate(1.2deg)}}
+/* ---------- 5 loading ---------- */
+.bar{width:min(70vw,340px);height:20px;background:#E7DAC8;border:2px solid var(--line);
+  box-shadow:inset 0 0 0 2px #F5F0E6;padding:2px}
+.bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,#2a1a1a 0 8px,#F5F0E6 8px 11px);
+  transition:width .1s linear}
 
-.corner{position:fixed;z-index:20;border:0;cursor:pointer;height:38px;
-  border-radius:999px;font:700 13px/1 Nunito,sans-serif;
-  box-shadow:0 8px 20px rgba(30,20,10,.22);transition:transform .2s ease,opacity .3s ease}
-.corner:active{transform:scale(.96)}
-#helpBtn{right:20px;bottom:20px;padding:0 18px;background:var(--green);color:#EFF6EF}
-#moreBtn{left:20px;bottom:20px;padding:0 18px 0 14px;background:var(--pink);color:#5a2634;
-  display:flex;align-items:center;gap:8px;opacity:0;pointer-events:none}
-#moreBtn.show{opacity:1;pointer-events:auto}
-#moreBtn b{font-size:15px;line-height:1}
+/* ---------- 6 scene ---------- */
+#s-scene{background:var(--teal);
+  grid-template-rows:1fr;place-items:center}
+.frame{position:absolute;inset:2.2vh 2.2vw;overflow:hidden;border:0;
+  box-shadow:inset 0 0 0 2px rgba(0,0,0,.12)}
+.frame img{width:100%;height:100%;object-fit:cover;image-rendering:pixelated;display:block}
 
-/* ---------- music pill ---------- */
-#player{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:30;
-  display:flex;align-items:center;gap:9px;
-  padding:6px 8px 6px 14px;border-radius:999px;min-width:min(306px,74vw);max-width:92vw;
-  background:rgba(62,52,46,.76);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-  color:#fff;font:600 12.5px/1 Nunito,sans-serif;
-  box-shadow:0 10px 26px rgba(30,18,10,.24);cursor:pointer}
+/* ---------- 7 hub ---------- */
+#s-hub{background:#A9DCEB}
+.hubbg{position:absolute;inset:0;background:url("assets/scene_pixel.png") center/cover no-repeat;
+  filter:saturate(.85) brightness(1.02);image-rendering:pixelated}
+.hubbg::after{content:"";position:absolute;inset:0;background:rgba(240,235,225,.45)}
+.hub{position:relative;display:flex;gap:clamp(14px,4vw,52px);z-index:2}
+.hubitem{background:none;border:0;cursor:pointer;display:grid;justify-items:center;gap:12px;
+  transition:transform .18s ease}
+.hubitem:hover{transform:translateY(-6px)}
+.hubitem img{width:clamp(58px,10vw,104px);image-rendering:pixelated;
+  filter:drop-shadow(3px 4px 0 rgba(42,26,26,.45))}
+.hubitem span{font-family:"Press Start 2P";font-size:9px;color:#3B2A22;
+  background:#F5F0E6;border:2px solid var(--line);padding:6px 8px;box-shadow:2px 2px 0 rgba(42,26,26,.4)}
+
+/* ---------- 8 songs ---------- */
+#s-songs,#s-photos,#s-letter,#s-cake{background:radial-gradient(circle at 50% 40%,#F6F1E8,#E4DACB)}
+.songs{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:22px;align-items:center;
+  width:min(92vw,900px)}
+.playlist{background:var(--maroon);color:#F3E9DC;padding:16px}
+.playlist h3{margin:0 0 12px;font-family:"Press Start 2P";font-size:11px;color:#F7C6D8}
+.track{display:flex;gap:10px;align-items:center;padding:9px 8px;border:1px solid rgba(243,233,220,.22);
+  margin-bottom:7px;cursor:pointer;font-family:"VT323";font-size:20px;line-height:1.1}
+.track:hover{background:rgba(247,198,216,.14)}
+.track.on{background:var(--hotpink);color:#3a1420;border-color:#3a1420}
+.track b{font-size:20px;font-weight:400}
+.vinyl{display:grid;place-items:center;background:#F5F0E6;border:2px solid var(--line);
+  padding:22px;box-shadow:6px 6px 0 rgba(42,26,26,.25)}
+.vinyl img{width:min(46vw,300px);image-rendering:pixelated;animation:spin 6s linear infinite}
+.vinyl.paused img{animation-play-state:paused}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- 9 photos ---------- */
+.photobook{width:min(92vw,880px);padding:22px}
+.pg-title{font-family:"Press Start 2P";font-size:11px;text-align:right;color:#4a3630;margin:0 0 14px}
+.pg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.polar{padding:8px 8px 22px;box-shadow:3px 3px 0 rgba(42,26,26,.35);position:relative}
+.polar img{width:100%;aspect-ratio:7/5;object-fit:cover;display:block}
+.polar em{position:absolute;bottom:4px;left:0;right:0;text-align:center;font-style:normal;
+  font-family:"VT323";font-size:18px;color:#5a463c}
+.pg-foot{margin:16px 0 0;font-family:"VT323";font-size:19px;color:#5a463c}
+
+/* ---------- 10 letter ---------- */
+.letter{width:min(92vw,620px);padding:26px 28px;min-height:min(62vh,430px)}
+.letter p{margin:0 0 14px;font-family:"VT323";font-size:22px;line-height:1.25;color:#33261f}
+.letter .cursor{display:inline-block;width:9px;height:18px;background:#33261f;
+  vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* ---------- 11 cake ---------- */
+.cakewrap{position:relative;display:grid;place-items:center;gap:18px}
+.cakewrap img{width:min(40vw,210px);image-rendering:pixelated}
+.word{position:absolute;font-family:"Press Start 2P";font-size:9px;color:#5a3a34;
+  background:#F5F0E6;border:2px solid var(--line);padding:6px 8px;white-space:nowrap;
+  box-shadow:2px 2px 0 rgba(42,26,26,.35);animation:drift 6s ease-in-out infinite}
+@keyframes drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.cap{font-family:"VT323";font-size:22px;color:#5a463c}
+
+/* ---------- persistent chrome ---------- */
+#player{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:40;
+  display:flex;align-items:center;gap:9px;padding:5px 8px 5px 13px;border-radius:999px;
+  min-width:min(300px,72vw);max-width:92vw;cursor:pointer;
+  background:rgba(64,58,54,.88);color:#fff;
+  font-family:"Silkscreen";font-size:11px;line-height:1;
+  box-shadow:0 6px 14px rgba(30,18,10,.28)}
 #ptitle{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.eq{display:flex;align-items:flex-end;gap:2px;height:14px;flex:0 0 auto}
-.eq i{display:block;width:3px;height:4px;border-radius:2px;background:#fff;opacity:.42;
-  transform-origin:bottom}
-#player.playing .eq i{opacity:1;animation:bounce .85s ease-in-out infinite}
-#player.playing .eq i:nth-child(2){animation-delay:.14s}
-#player.playing .eq i:nth-child(3){animation-delay:.28s}
-#player.playing .eq i:nth-child(4){animation-delay:.42s}
-@keyframes bounce{0%,100%{height:4px}50%{height:13px}}
-.pbtn{background:none;border:0;color:#fff;cursor:pointer;padding:0;
-  font:700 10px/1 Nunito,sans-serif;opacity:.85;width:24px;height:24px;
-  display:grid;place-items:center}
-.pbtn.play{background:#fff;color:#2c211b;border-radius:50%;width:26px;height:26px;font-size:11px;opacity:1}
+.eq{display:flex;align-items:flex-end;gap:2px;height:13px;flex:0 0 auto}
+.eq i{display:block;width:2px;height:4px;background:#fff;opacity:.45}
+#player.playing .eq i{opacity:1;animation:bar .8s ease-in-out infinite}
+#player.playing .eq i:nth-child(2){animation-delay:.12s}
+#player.playing .eq i:nth-child(3){animation-delay:.24s}
+#player.playing .eq i:nth-child(4){animation-delay:.36s}
+@keyframes bar{0%,100%{height:4px}50%{height:13px}}
+.pbtn{background:none;border:0;color:#fff;cursor:pointer;font-family:"Silkscreen";
+  font-size:9px;opacity:.85;width:26px;height:22px;padding:0}
+.pbtn.play{background:#fff;color:#2c211b;border-radius:50%;width:24px;height:24px;font-size:9px;opacity:1}
 #player.idle .pbtn{display:none}
 
-/* ---------- popover (help / note) ---------- */
-.pop{position:fixed;z-index:40;width:min(88vw,340px);
-  background:#FBF4E8;border:2px solid var(--maroon);border-radius:20px;
-  padding:22px 22px 18px;color:#4a2b22;box-shadow:0 24px 50px rgba(40,20,10,.32);
-  opacity:0;pointer-events:none;transform:translateY(10px) scale(.96);
-  transition:opacity .3s ease,transform .3s ease}
+.corner{position:fixed;z-index:45;height:34px;border:0;cursor:pointer;border-radius:999px;
+  font-family:"Silkscreen";font-size:11px;
+  box-shadow:0 5px 12px rgba(30,20,10,.22)}
+#helpBtn{right:18px;bottom:18px;padding:0 16px;background:var(--green);color:#eff6ef}
+#moreBtn{left:18px;bottom:18px;padding:0 16px 0 10px;background:var(--pink);color:#3d2430;
+  display:flex;align-items:center;gap:8px;opacity:0;pointer-events:none;transition:opacity .3s}
+#moreBtn.show{opacity:1;pointer-events:auto}
+#moreBtn b{font-size:13px;line-height:1}
+
+.pop{position:fixed;z-index:60;width:min(88vw,320px);background:var(--paper);
+  border:2px solid var(--line);box-shadow:4px 4px 0 rgba(42,26,26,.3);
+  padding:18px;opacity:0;pointer-events:none;transform:translateY(8px);
+  transition:opacity .25s,transform .25s}
 .pop.show{opacity:1;pointer-events:auto;transform:none}
-.pop h3{margin:0 0 12px;font:800 16px/1.2 Nunito,sans-serif}
-.pop p,.pop li{font:600 14px/1.6 Nunito,sans-serif;margin:0 0 10px}
+.pop h3{margin:0 0 10px;font-family:"Press Start 2P";font-size:9px}
+.pop p,.pop li{font-family:"VT323";font-size:19px;line-height:1.3;margin:0 0 8px}
 .pop ol{margin:0;padding-left:18px}
-.pop .close{position:absolute;top:10px;right:10px;background:none;border:0;
-  font-size:20px;color:#9a8474;cursor:pointer;line-height:1;width:26px;height:26px}
-#notePop{left:20px;bottom:68px}
-#helpPop{right:20px;bottom:68px}
+.pop .close{position:absolute;top:6px;right:8px;background:none;border:0;font-size:18px;
+  color:#6b5447;cursor:pointer}
+#helpPop{right:18px;bottom:62px}
+#notePop{left:18px;bottom:62px}
 
-/* confetti */
-.confetti{position:fixed;top:-14px;width:9px;height:14px;border-radius:2px;z-index:15;
-  pointer-events:none;animation:fall linear forwards}
-@keyframes fall{to{transform:translateY(112vh) rotate(760deg)}}
+.confetti{position:fixed;top:-12px;width:8px;height:12px;z-index:20;pointer-events:none;
+  animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(112vh) rotate(700deg)}}
 
-@media (max-height:560px){#s-wish,#s-sure{padding-top:58px}}
-@media (max-width:480px){
-  #ptitle{font-size:12px}
-  .reveal{bottom:15%;padding:13px 22px}
-  .card{padding:38px 18px 22px}
-}
-@media (prefers-reduced-motion:reduce){
-  *{animation-duration:.01ms !important;animation-iteration-count:1 !important}
+@media (max-width:640px){
+  .songs{grid-template-columns:1fr}
+  .modal-body{grid-template-columns:110px 1fr}
+  .modal-body p{font-size:20px}
+  .pg-grid{grid-template-columns:repeat(2,1fr)}
+  .hub{flex-wrap:wrap;justify-content:center}
 }
 </style>
 </head>
 <body>
 
 <!-- 1 · envelope -->
-<section class="screen live" id="s-env">
+<section class="screen on" id="s-intro">
   <div class="envwrap" id="envwrap">
-    <img class="env" src="assets/envelope_t.png" alt="a sealed envelope">
+    <img class="envimg env-closed" src="assets/env_closed.png" alt="envelope">
+    <img class="envimg env-open" src="assets/env_open.png" alt="">
   </div>
-  <p class="hint">tap the envelope</p>
+  <p class="tapopen">Tap to open</p>
 </section>
 
-<!-- 2 · floral reveal -->
-<section class="screen" id="s-collage">
-  <div class="collage"></div>
-  <button class="reveal" id="btnReveal">tap to reveal</button>
+<!-- 2 · bouquet -->
+<section class="screen" id="s-bouquet">
+  <div class="bouquet"></div>
+  <button class="reveal" id="revealBtn">TAP TO REVEAL</button>
 </section>
 
 <!-- 3 · wish -->
 <section class="screen" id="s-wish">
   <div class="dim"></div>
-  <div class="card">
-    <svg class="bunting" viewBox="0 0 320 40" aria-hidden="true"><path d="M2 6 Q160 34 318 6" fill="none" stroke="#8f7565" stroke-width="1.6" opacity=".55"/><polygon points="14.0,6.6 38.0,6.6 26.0,31.6" fill="#F0A7B6"/><polygon points="58.6,11.3 82.6,11.3 70.6,36.3" fill="#9B7FB5"/><polygon points="103.2,14.1 127.2,14.1 115.2,39.1" fill="#E8B84B"/><polygon points="147.8,15.0 171.8,15.0 159.8,40.0" fill="#F0A7B6"/><polygon points="192.4,14.1 216.4,14.1 204.4,39.1" fill="#9B7FB5"/><polygon points="237.0,11.3 261.0,11.3 249.0,36.3" fill="#E8B84B"/><polygon points="281.6,6.6 305.6,6.6 293.6,31.6" fill="#F0A7B6"/></svg>
-    <svg class="cake" viewBox="0 0 120 100" aria-hidden="true">
-      <rect x="10" y="76" width="100" height="14" rx="7" fill="#EAD9BE"/>
-      <rect x="20" y="58" width="80" height="22" rx="6" fill="#F3B7C4"/>
-      <rect x="20" y="58" width="80" height="8" rx="4" fill="#F7CBD6"/>
-      <rect x="30" y="40" width="60" height="22" rx="6" fill="#F6E3C8"/>
-      <rect x="30" y="40" width="60" height="8" rx="4" fill="#FBF0DC"/>
-      <rect x="42" y="24" width="5" height="18" rx="2" fill="#9B7FB5"/>
-      <rect x="58" y="20" width="5" height="22" rx="2" fill="#E8B84B"/>
-      <rect x="74" y="24" width="5" height="18" rx="2" fill="#9B7FB5"/>
-      <ellipse cx="44.5" cy="19" rx="4" ry="6" fill="#F7C65C"/>
-      <ellipse cx="60.5" cy="14.5" rx="4" ry="6" fill="#F7C65C"/>
-      <ellipse cx="76.5" cy="19" rx="4" ry="6" fill="#F7C65C"/>
-      <circle cx="30" cy="68" r="3" fill="#FBF4E8"/>
-      <circle cx="48" cy="70" r="3" fill="#FBF4E8"/>
-      <circle cx="66" cy="68" r="3" fill="#FBF4E8"/>
-      <circle cx="88" cy="70" r="3" fill="#FBF4E8"/>
-    </svg>
-    <h2>Ami, will you make a birthday wish?</h2>
-    <div class="row">
-      <button class="btn primary" id="yes1">Yes</button>
-      <button class="btn ghost" id="no1">No</button>
+  <div class="stack">
+    <div class="win front">
+      <div class="win-bar"><span class="ttl">birthday.exe</span><span class="wc"><i>–</i><i>×</i></span></div>
+      <div class="win-body">
+        <div class="modal-body">
+          <img src="assets/cake_big.png" alt="cake">
+          <p>Ami, will you make<br>a birthday wish?</p>
+        </div>
+        <div class="modal-actions">
+          <button class="pxbtn" id="wishYes">Ok</button>
+          <button class="pxbtn" id="wishNo">No</button>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -225,279 +261,297 @@ body{
 <section class="screen" id="s-sure">
   <div class="dim"></div>
   <div class="stack">
-    <div class="ghost g2"></div>
-    <div class="ghost g1"></div>
-    <div class="card">
-      <svg class="bunting" viewBox="0 0 320 40" aria-hidden="true"><path d="M2 6 Q160 34 318 6" fill="none" stroke="#8f7565" stroke-width="1.6" opacity=".55"/><polygon points="14.0,6.6 38.0,6.6 26.0,31.6" fill="#F0A7B6"/><polygon points="58.6,11.3 82.6,11.3 70.6,36.3" fill="#9B7FB5"/><polygon points="103.2,14.1 127.2,14.1 115.2,39.1" fill="#E8B84B"/><polygon points="147.8,15.0 171.8,15.0 159.8,40.0" fill="#F0A7B6"/><polygon points="192.4,14.1 216.4,14.1 204.4,39.1" fill="#9B7FB5"/><polygon points="237.0,11.3 261.0,11.3 249.0,36.3" fill="#E8B84B"/><polygon points="281.6,6.6 305.6,6.6 293.6,31.6" fill="#F0A7B6"/></svg>
-      <h2>Are you really sure?<br>Just one tiny wish.</h2>
-      <div class="row">
-        <button class="heartbtn" id="yes2" aria-label="make a wish">&#9829;</button>
+    <div class="win back"><div class="win-bar"><span class="ttl">&nbsp;</span><span class="wc"><i>–</i><i>×</i></span></div></div>
+    <div class="win mid"><div class="win-bar"><span class="ttl">&nbsp;</span><span class="wc"><i>–</i><i>×</i></span></div></div>
+    <div class="win front">
+      <div class="win-bar"><span class="ttl">wish.exe</span><span class="wc"><i>–</i><i>×</i></span></div>
+      <div class="win-body">
+        <div class="modal-body">
+          <img src="assets/cake_big.png" alt="cake">
+          <p>Are you really sure?<br>Just one tiny wish.</p>
+        </div>
+        <div class="modal-actions">
+          <button class="pxbtn" id="sureYes">Ok</button>
+          <button class="pxbtn" id="sureNo">No</button>
+        </div>
       </div>
-      <button class="tiny" id="no2">no, take me back</button>
     </div>
   </div>
 </section>
 
-<!-- 5 · final pixel scene -->
-<section class="screen" id="s-final">
-  <svg class="pixel" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-label="happy birthday, ami!">
-    <defs>
-      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#B7E4F1"/>
-        <stop offset=".68" stop-color="#CDEEF6"/>
-        <stop offset="1" stop-color="#E7F7F5"/>
-      </linearGradient>
-    </defs>
-    <rect width="1280" height="720" fill="url(#sky)"/>
-
-    <g fill="#fff" opacity=".85">
-      <rect x="252" y="70" width="6" height="6"/><rect x="244" y="78" width="22" height="6"/>
-      <rect x="986" y="212" width="6" height="6"/><rect x="978" y="220" width="22" height="6"/>
-      <rect x="1128" y="120" width="5" height="5"/><rect x="1123" y="126" width="15" height="5"/>
-      <rect x="96" y="196" width="5" height="5"/><rect x="91" y="202" width="15" height="5"/>
-    </g>
-
-    <g>
-      <rect x="120" y="116" width="150" height="40" fill="#F8B9C7"/>
-      <rect x="160" y="92" width="90" height="34" fill="#F8B9C7"/>
-      <rect x="82" y="136" width="86" height="26" fill="#F8B9C7"/>
-      <rect x="140" y="146" width="160" height="26" fill="#fff" opacity=".94"/>
-      <rect x="182" y="124" width="76" height="26" fill="#fff" opacity=".94"/>
-    </g>
-    <g>
-      <rect x="880" y="116" width="150" height="40" fill="#F8B9C7"/>
-      <rect x="920" y="92" width="90" height="34" fill="#F8B9C7"/>
-      <rect x="842" y="136" width="86" height="26" fill="#F8B9C7"/>
-      <rect x="900" y="146" width="160" height="26" fill="#fff" opacity=".94"/>
-      <rect x="942" y="124" width="76" height="26" fill="#fff" opacity=".94"/>
-    </g>
-
-    <!-- back trees -->
-    <g>
-      <rect x="122" y="404" width="16" height="86" fill="#7A4B3A"/>
-      <polygon points="130,250 210,416 50,416" fill="#2F7A5A"/>
-      <polygon points="130,302 196,410 64,410" fill="#3E9270" opacity=".55"/>
-    </g>
-    <g>
-      <rect x="244" y="424" width="16" height="86" fill="#7A4B3A"/>
-      <polygon points="252,300 316,436 188,436" fill="#3A8C69"/>
-      <polygon points="252,352 302,430 202,430" fill="#4EA37F" opacity=".55"/>
-    </g>
-    <g>
-      <rect x="1002" y="396" width="16" height="86" fill="#7A4B3A"/>
-      <polygon points="1010,258 1088,408 932,408" fill="#8E5AA8"/>
-      <polygon points="1010,310 1074,402 946,402" fill="#A574C0" opacity=".55"/>
-    </g>
-    <g>
-      <rect x="1126" y="422" width="16" height="86" fill="#7A4B3A"/>
-      <polygon points="1134,300 1204,434 1064,434" fill="#9B6BB5"/>
-      <polygon points="1134,352 1190,428 1078,428" fill="#B587CB" opacity=".55"/>
-    </g>
-
-    <!-- front trees -->
-    <g>
-      <rect x="878" y="454" width="16" height="86" fill="#7A4B3A"/>
-      <polygon points="886,336 950,466 822,466" fill="#2E7C5C"/>
-      <polygon points="886,388 936,460 836,460" fill="#3E9270" opacity=".55"/>
-    </g>
-    <g>
-      <rect x="358" y="454" width="16" height="86" fill="#7A4B3A"/>
-      <polygon points="366,344 428,466 304,466" fill="#357F60"/>
-      <polygon points="366,396 414,460 318,460" fill="#47986F" opacity=".55"/>
-    </g>
-
-    <g class="float2">
-      <ellipse cx="196" cy="246" rx="30" ry="38" fill="#F08FA8"/>
-      <rect x="188" y="280" width="16" height="10" fill="#D8738D"/>
-      <path d="M196 290 C204 348 188 444 196 494"
-            stroke="#C98A96" stroke-width="3" fill="none"/>
-      <rect x="182" y="226" width="7" height="16" fill="#fff" opacity=".45"/>
-    </g>
-    <g class="float1">
-      <ellipse cx="500" cy="150" rx="32" ry="40" fill="#3FA9A0"/>
-      <rect x="492" y="186" width="16" height="10" fill="#2E8B82"/>
-      <path d="M500 196 C508 254 492 352 500 400"
-            stroke="#5E8D86" stroke-width="3" fill="none"/>
-      <rect x="486" y="130" width="7" height="16" fill="#fff" opacity=".45"/>
-    </g>
-    <g class="float3">
-      <ellipse cx="1112" cy="232" rx="30" ry="38" fill="#9B7FB5"/>
-      <rect x="1104" y="266" width="16" height="10" fill="#7D6299"/>
-      <path d="M1112 276 C1120 334 1104 430 1112 480"
-            stroke="#9E8BB0" stroke-width="3" fill="none"/>
-      <rect x="1098" y="212" width="7" height="16" fill="#fff" opacity=".45"/>
-    </g>
-
-    <!-- grass -->
-    <g>
-      <rect x="0" y="516" width="1280" height="204" fill="#8FCB8A"/>
-      <rect x="0" y="516" width="1280" height="18" fill="#A9DCA2"/>
-      <g fill="#F6D45C">
-        <rect x="140" y="566" width="8" height="8"/><rect x="320" y="604" width="8" height="8"/>
-        <rect x="520" y="570" width="8" height="8"/><rect x="760" y="616" width="8" height="8"/>
-        <rect x="980" y="578" width="8" height="8"/><rect x="1150" y="634" width="8" height="8"/>
-      </g>
-      <g fill="#F5A7BC">
-        <rect x="220" y="636" width="8" height="8"/><rect x="430" y="660" width="8" height="8"/>
-        <rect x="650" y="628" width="8" height="8"/><rect x="870" y="668" width="8" height="8"/>
-        <rect x="1060" y="610" width="8" height="8"/><rect x="1210" y="664" width="8" height="8"/>
-      </g>
-    </g>
-
-    <!-- banners -->
-    <g transform="translate(0,18)">
-      <g transform="rotate(-2 640 202.0)">
-        <rect x="413.0" y="164" width="470" height="92" rx="6" fill="#5B3B32" opacity=".22"/>
-        <rect x="405.0" y="156" width="470" height="92" rx="6" fill="#F3D98A" stroke="#5B3B32" stroke-width="6"/>
-        <text x="640" y="223" font-size="58" fill="#F0718C" stroke="#5B3B32" stroke-width="4"
-              paint-order="stroke" text-anchor="middle">happy</text>
-        <rect x="452" y="166" width="12" height="12" fill="#5FA9D8"/><rect x="806" y="214" width="12" height="12" fill="#D9534F"/>
-      </g>
-      <g transform="rotate(-2 640 306.0)">
-        <rect x="380.0" y="268" width="536" height="92" rx="6" fill="#5B3B32" opacity=".22"/>
-        <rect x="372.0" y="260" width="536" height="92" rx="6" fill="#B2A3D9" stroke="#5B3B32" stroke-width="6"/>
-        <text x="640" y="325" font-size="54" fill="#F6E07A" stroke="#5B3B32" stroke-width="4"
-              paint-order="stroke" text-anchor="middle">birthday,</text>
-        <rect x="736" y="326" width="12" height="12" fill="#E08A3C"/><rect x="400" y="272" width="12" height="12" fill="#7BC47F"/>
-      </g>
-      <g transform="rotate(-2 640 410.0)">
-        <rect x="439.0" y="372" width="418" height="92" rx="6" fill="#5B3B32" opacity=".22"/>
-        <rect x="431.0" y="364" width="418" height="92" rx="6" fill="#F29DB6" stroke="#5B3B32" stroke-width="6"/>
-        <text x="640" y="430" font-size="56" fill="#4E93C4" stroke="#5B3B32" stroke-width="4"
-              paint-order="stroke" text-anchor="middle">ami!</text>
-        <rect x="458" y="416" width="12" height="12" fill="#F2D24C"/><rect x="800" y="372" width="12" height="12" fill="#E08A3C"/>
-      </g>
-    </g>
-  </svg>
+<!-- 5 · loading -->
+<section class="screen" id="s-load">
+  <div class="dim"></div>
+  <div class="win" style="width:min(92vw,420px)">
+    <div class="win-bar"><span class="ttl">loading…</span><span class="wc"><i>–</i><i>×</i></span></div>
+    <div class="win-body" style="display:grid;justify-items:center;gap:14px">
+      <div class="bar"><i id="barFill"></i></div>
+      <p style="margin:0;font-family:'VT323';font-size:21px">making your wish come true…</p>
+    </div>
+  </div>
 </section>
 
-<!-- persistent player -->
-<div id="player" class="idle" role="group" aria-label="music player">
-  <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<!-- 6 · pixel scene -->
+<section class="screen" id="s-scene">
+  <div class="frame"><img src="assets/scene_pixel.png" alt="happy birthday, ami!"></div>
+</section>
+
+<!-- 7 · hub -->
+<section class="screen" id="s-hub">
+  <div class="hubbg"></div>
+  <div class="hub">
+    <button class="hubitem" data-go="songs"><img src="assets/icon_vinyl_big.png" alt=""><span>songs</span></button>
+    <button class="hubitem" data-go="photos"><img src="assets/icon_camera_big.png" alt=""><span>photos</span></button>
+    <button class="hubitem" data-go="letter"><img src="assets/icon_letter_big.png" alt=""><span>letter</span></button>
+    <button class="hubitem" data-go="cake"><img src="assets/icon_quiz_big.png" alt=""><span>?</span></button>
+  </div>
+</section>
+
+<!-- 8 · songs -->
+<section class="screen" id="s-songs">
+  <div class="songs">
+    <div class="win">
+      <div class="win-bar"><span class="ttl">Songs for you</span><span class="wc"><i class="backbtn">‹</i><i>×</i></span></div>
+      <div class="win-body" style="padding:0;border-top:0">
+        <div class="playlist">
+          <h3>SONGS FOR YOU</h3>
+          <div class="track on" data-track="0"><b>▸</b><span>Thinking Out Loud</span></div>
+          <div class="track" data-track="1"><b>▸</b><span>Perfect</span></div>
+          <div class="track" data-track="2"><b>▸</b><span>Photograph</span></div>
+          <div class="track" data-track="3"><b>▸</b><span>Happy Birthday Song</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="win">
+      <div class="win-bar"><span class="ttl">now playing</span><span class="wc"><i class="backbtn">‹</i><i>×</i></span></div>
+      <div class="win-body" style="padding:0;border-top:0">
+        <div class="vinyl" id="vinylBox"><img src="assets/icon_vinyl_big.png" alt="vinyl"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 · photos -->
+<section class="screen" id="s-photos">
+  <div class="win photobook">
+    <div class="win-bar"><span class="ttl">Ami's Photo Book</span><span class="wc"><i class="backbtn">‹</i><i>×</i></span></div>
+    <div class="win-body" style="padding:0;border-top:0">
+      <p class="pg-title">Ami's<br>Photo Book</p>
+      <div class="pg-grid">
+        <div class="polar" style="transform:rotate(-1.6deg);background:#fff"><img src="assets/polaroid1.jpg" alt=""><em>first one</em></div>
+        <div class="polar" style="transform:rotate(1.2deg);background:#fff"><img src="assets/polaroid2.jpg" alt=""><em>that day</em></div>
+        <div class="polar" style="transform:rotate(-.8deg);background:#fff"><img src="assets/polaroid3.jpg" alt=""><em>my favourite</em></div>
+        <div class="polar" style="transform:rotate(1.8deg);background:#fff"><img src="assets/polaroid4.jpg" alt=""><em>us</em></div>
+        <div class="polar" style="transform:rotate(-1.2deg);background:#fff"><img src="assets/polaroid5.jpg" alt=""><em>laughing</em></div>
+        <div class="polar" style="transform:rotate(.6deg);background:#fff"><img src="assets/polaroid6.jpg" alt=""><em>and this</em></div>
+      </div>
+      <p class="pg-foot">here's to every year of you</p>
+    </div>
+  </div>
+</section>
+
+<!-- 10 · letter -->
+<section class="screen" id="s-letter">
+  <div class="win letter">
+    <div class="win-bar"><span class="ttl">a letter</span><span class="wc"><i class="backbtn">‹</i><i>×</i></span></div>
+    <div class="win-body" style="padding:0;border-top:0">
+      <p id="typer" style="white-space:pre-wrap"></p>
+    </div>
+  </div>
+</section>
+
+<!-- 11 · cake -->
+<section class="screen" id="s-cake">
+  <div class="win" style="width:min(92vw,700px)">
+    <div class="win-bar"><span class="ttl">make a wish</span><span class="wc"><i class="backbtn">‹</i><i>×</i></span></div>
+    <div class="win-body" style="display:grid;place-items:center;gap:14px;padding:34px 20px">
+      <div class="cakewrap">
+        <img src="assets/cake_big.png" alt="cake">
+        <span class="word" style="left:-6%;top:6%">kind</span>
+        <span class="word" style="right:-4%;top:0%">funny</span>
+        <span class="word" style="right:-10%;top:40%">brave</span>
+        <span class="word" style="right:2%;bottom:6%">gorgeous</span>
+        <span class="word" style="left:0%;bottom:0%">sweet</span>
+        <span class="word" style="left:-12%;top:42%">sunny</span>
+      </div>
+      <p class="cap">make a wish, it's already coming true</p>
+    </div>
+  </div>
+</section>
+
+<!-- player -->
+<div id="player" class="idle">
+  <span class="eq"><i></i><i></i><i></i><i></i></span>
   <span id="ptitle">Tap here to play</span>
-  <button class="pbtn" id="back" aria-label="back 10 seconds">&#8722;10</button>
-  <button class="pbtn play" id="toggle" aria-label="play">&#9654;</button>
-  <button class="pbtn" id="fwd" aria-label="forward 10 seconds">+10</button>
+  <button class="pbtn" id="back">-10</button>
+  <button class="pbtn play" id="toggle">▶</button>
+  <button class="pbtn" id="fwd">+10</button>
 </div>
 
-<!-- floating pills -->
 <button class="corner" id="helpBtn">Help</button>
-<button class="corner" id="moreBtn"><b>&#9829;</b> There's more here</button>
+<button class="corner" id="moreBtn"><b>♥</b> There's more here</button>
 
-<!-- popovers -->
 <div class="pop" id="helpPop">
-  <button class="close" aria-label="close">&#215;</button>
+  <button class="close">×</button>
   <h3>How this works</h3>
   <ol>
-    <li>Tap the envelope to open.</li>
-    <li>Tap “tap to reveal” to see the flowers.</li>
+    <li>Tap the envelope to open it.</li>
+    <li>Tap “tap to reveal” for the flowers.</li>
     <li>Say yes to the wish.</li>
-    <li>Music starts on the first tap. Tap the pill to pause or skip 10s.</li>
+    <li>Tap “There's more here” for songs, photos, letter and cake.</li>
+    <li>Music: tap the pill on top to play / pause.</li>
   </ol>
 </div>
 <div class="pop" id="notePop">
-  <button class="close" aria-label="close">&#215;</button>
+  <button class="close">×</button>
   <h3>for Ami</h3>
-  <p>some days are just days. today isn't one of them — today is yours.</p>
-  <p>so here's a small wish: warm coffee, soft mornings, and a year you'll remember in pieces.</p>
-  <p style="margin-bottom:0">happy birthday. — <em>from someone who's glad you exist</em></p>
+  <p>every file in here is yours. the songs, the photos, the letter — all of it.</p>
+  <p>happy birthday.</p>
 </div>
 
 <script>
-const TRACK = { title: "Ed Sheeran - Thinking Out Loud", src: "assets/music.mp3" };
+const $ = (id) => document.getElementById(id);
+const AUDIO_SRC = "assets/music.mp3";
+const TRACK_TITLE = "Ed Sheeran - Thinking Out Loud";
 
-const $  = (id) => document.getElementById(id);
-const screens = ["s-env","s-collage","s-wish","s-sure","s-final"];
-
-function show(id){
-  screens.forEach(s => $(s).classList.toggle("live", s === id));
+/* ---------- screens ---------- */
+let cur = "s-intro";
+function go(id){
+  document.querySelectorAll(".screen").forEach(s => s.classList.toggle("on", s.id === id));
+  document.querySelectorAll(".screen.on").forEach(s => {
+    s.classList.remove("fade"); void s.offsetWidth; s.classList.add("fade");
+  });
+  cur = id;
+  if (id === "s-bouquet"){ requestAnimationFrame(() => setTimeout(()=> $("s-bouquet").classList.add("grow"), 40)); }
+  if (id === "s-letter") startType();
 }
 
 /* ---------- audio ---------- */
-const audio = new Audio(TRACK.src);
+const audio = new Audio(AUDIO_SRC);
 audio.loop = true;
-audio.preload = "auto";
-
 const player = $("player"), ptitle = $("ptitle"), toggle = $("toggle");
-
-function syncPlayer(){
+function sync(){
   const on = !audio.paused;
   player.classList.toggle("playing", on);
   player.classList.toggle("idle", !on && !audio.started);
-  toggle.innerHTML = on ? "&#10074;&#10074;" : "&#9654;";
-  ptitle.textContent = audio.started ? TRACK.title : "Tap here to play";
+  toggle.textContent = on ? "||" : "▶";
+  ptitle.textContent = audio.started ? TRACK_TITLE : "Tap here to play";
+  const v = $("vinylBox");
+  if (v) v.classList.toggle("paused", !on);
 }
-function playMusic(){
-  audio.started = true;
-  audio.play().then(syncPlayer).catch(syncPlayer);
-}
-function toggleMusic(){
-  if (audio.paused) playMusic(); else audio.pause();
-  syncPlayer();
-}
-audio.addEventListener("play", syncPlayer);
-audio.addEventListener("pause", syncPlayer);
-
-toggle.addEventListener("click", (e) => { e.stopPropagation(); toggleMusic(); });
-$("back").addEventListener("click", (e) => { e.stopPropagation(); audio.currentTime = Math.max(0, audio.currentTime - 10); });
-$("fwd").addEventListener("click", (e) => { e.stopPropagation(); audio.currentTime = Math.min(audio.duration || 1e9, audio.currentTime + 10); });
+function play(){ audio.started = true; audio.play().then(sync).catch(sync); }
+function toggleMusic(){ audio.paused ? play() : audio.pause(); sync(); }
+audio.addEventListener("play", sync);
+audio.addEventListener("pause", sync);
+toggle.addEventListener("click", e => { e.stopPropagation(); toggleMusic(); });
 player.addEventListener("click", toggleMusic);
+$("back").addEventListener("click", e => { e.stopPropagation(); audio.currentTime = Math.max(0, audio.currentTime - 10); });
+$("fwd").addEventListener("click", e => { e.stopPropagation(); audio.currentTime += 10; });
 
-/* ---------- flow ---------- */
+/* ---------- intro ---------- */
 $("envwrap").addEventListener("click", () => {
-  playMusic();
-  const w = $("envwrap");
-  w.style.transform = "scale(1.32) translateY(-30px)";
-  w.style.opacity = "0";
-  show("s-collage");
-  setTimeout(() => $("s-collage").classList.add("ready"), 60);
+  play();
+  $("envwrap").classList.add("open");
+  setTimeout(() => go("s-bouquet"), 420);
 });
 
-$("btnReveal").addEventListener("click", () => show("s-wish"));
-$("yes1").addEventListener("click", () => show("s-sure"));
+$("revealBtn").addEventListener("click", () => go("s-wish"));
 
+/* ---------- modals ---------- */
 function dodge(e){
   const b = e.currentTarget;
-  b.style.transform = `translate(${(Math.random()*110-55)|0}px,${(Math.random()*60-30)|0}px)`;
+  b.style.transform = `translate(${(Math.random()*120-60)|0}px,${(Math.random()*60-30)|0}px)`;
 }
-$("no1").addEventListener("click", dodge);
-$("no1").addEventListener("pointerenter", dodge);
+$("wishNo").addEventListener("pointerenter", dodge);
+$("wishNo").addEventListener("click", dodge);
 
-$("no2").addEventListener("click", () => show("s-wish"));
+$("wishYes").addEventListener("click", () => go("s-sure"));
+$("sureNo").addEventListener("click", () => go("s-wish"));
+$("sureYes").addEventListener("click", () => { go("s-load"); runLoad(); });
 
-$("yes2").addEventListener("click", () => {
-  show("s-final");
-  $("moreBtn").classList.add("show");
-  confetti();
+/* ---------- loading ---------- */
+let loadTimer = null;
+function runLoad(){
+  clearInterval(loadTimer);
+  let v = 0;
+  const fill = $("barFill");
+  fill.style.width = "0%";
+  loadTimer = setInterval(() => {
+    v += 6;
+    fill.style.width = Math.min(100, v) + "%";
+    if (v >= 100){
+      clearInterval(loadTimer);
+      setTimeout(() => { go("s-scene"); $("moreBtn").classList.add("show"); confetti(); }, 260);
+    }
+  }, 90);
+}
+
+/* ---------- hub ---------- */
+$("moreBtn").addEventListener("click", (e) => { e.stopPropagation(); go("s-hub"); });
+document.querySelectorAll(".hubitem").forEach(b => b.addEventListener("click", () => go("s-" + b.dataset.go)));
+document.querySelectorAll(".backbtn").forEach(b => b.addEventListener("click", () => go("s-hub")));
+
+/* ---------- songs list ---------- */
+document.querySelectorAll(".track").forEach(t => {
+  t.addEventListener("click", () => {
+    document.querySelectorAll(".track").forEach(x => x.classList.remove("on"));
+    t.classList.add("on");
+    audio.started = true;
+    audio.currentTime = 0;
+    play();
+  });
 });
+
+/* ---------- letter typewriter ---------- */
+const LETTER = `To my favourite person,
+
+Happy birthday, Ami! Another year of you — and I still can't believe I get to celebrate it with you. Make a wish, blow out the candles, and know that every wish of mine already came true the day I met you.
+
+Open every file, play our song and listen to my voice. All of it is yours.
+
+Happy birthday, my love.
+
+Forever yours,
+— me`;
+let typerTimer = null, typed = 0;
+function startType(){
+  clearInterval(typerTimer);
+  typed = 0;
+  const el = $("typer");
+  el.textContent = "";
+  typerTimer = setInterval(() => {
+    typed += 1;
+    el.textContent = LETTER.slice(0, typed);
+    if (typed >= LETTER.length) clearInterval(typerTimer);
+  }, 34);
+}
 
 /* ---------- confetti ---------- */
 function confetti(){
-  const colors = ["#F0718C","#F3D98A","#B2A3D9","#7BC47F","#6FB6E0","#5FA9D8","#F6E07A"];
-  for (let i = 0; i < 70; i++){
+  const cols = ["#EE6C8E","#F2DA8B","#B7A8DC","#7BC47F","#5FA9D8","#F4E07C"];
+  for (let i = 0; i < 60; i++){
     const el = document.createElement("div");
     el.className = "confetti";
     el.style.left = Math.random() * 100 + "vw";
-    el.style.background = colors[(Math.random() * colors.length) | 0];
-    el.style.animationDuration = (2.6 + Math.random() * 2.6) + "s";
-    el.style.animationDelay = (Math.random() * 1.4) + "s";
-    el.style.opacity = 0.5 + Math.random() * 0.5;
+    el.style.background = cols[(Math.random() * cols.length) | 0];
+    el.style.animationDuration = (2.8 + Math.random() * 2.4) + "s";
+    el.style.animationDelay = (Math.random() * 1.2) + "s";
     document.body.appendChild(el);
     setTimeout(() => el.remove(), 7000);
   }
 }
 
 /* ---------- popovers ---------- */
-function bindPop(btnId, popId){
-  const pop = $(popId);
-  $(btnId).addEventListener("click", (e) => { e.stopPropagation(); pop.classList.toggle("show"); });
-  pop.querySelector(".close").addEventListener("click", (e) => { e.stopPropagation(); pop.classList.remove("show"); });
-  document.addEventListener("click", (e) => { if (!pop.contains(e.target)) pop.classList.remove("show"); });
+function bindPop(btn, pop){
+  const p = $(pop);
+  $(btn).addEventListener("click", e => { e.stopPropagation(); p.classList.toggle("show"); });
+  p.querySelector(".close").addEventListener("click", e => { e.stopPropagation(); p.classList.remove("show"); });
+  document.addEventListener("click", e => { if (!p.contains(e.target)) p.classList.remove("show"); });
 }
-bindPop("helpBtn", "helpPop");
-bindPop("moreBtn", "notePop");
+bindPop("helpBtn","helpPop");
+bindPop("moreBtn","notePop");
 
-syncPlayer();
+sync();
 </script>
 </body>
 </html>
