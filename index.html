@@ -33,6 +33,8 @@ body{
 
 /* ---------- screens ---------- */
 .screen{position:fixed;inset:0;display:none;place-items:center;z-index:1}
+#s-wish,#s-sure,#s-load,#s-songs,#s-photos,#s-letter,#s-cake{padding:70px 16px 72px}
+#s-hub{padding:66px 16px 70px}
 .screen.on{display:grid}
 .fade{animation:fadein .35s ease both}
 @keyframes fadein{from{opacity:0}to{opacity:1}}
@@ -135,7 +137,7 @@ body{
 .track b{font-size:20px;font-weight:400}
 .vinyl{display:grid;place-items:center;background:#F5F0E6;border:2px solid var(--line);
   padding:22px;box-shadow:6px 6px 0 rgba(42,26,26,.25)}
-.vinyl img{width:min(46vw,300px);image-rendering:pixelated;animation:spin 6s linear infinite}
+.vinyl img{width:min(36vw,230px);max-height:46vh;image-rendering:pixelated;animation:spin 6s linear infinite}
 .vinyl.paused img{animation-play-state:paused}
 @keyframes spin{to{transform:rotate(360deg)}}
 
@@ -367,12 +369,12 @@ body{
     <div class="win-body" style="display:grid;place-items:center;gap:14px;padding:34px 20px">
       <div class="cakewrap">
         <img src="assets/cake_big.png" alt="cake">
-        <span class="word" style="left:-6%;top:6%">kind</span>
-        <span class="word" style="right:-4%;top:0%">funny</span>
-        <span class="word" style="right:-10%;top:40%">brave</span>
-        <span class="word" style="right:2%;bottom:6%">gorgeous</span>
-        <span class="word" style="left:0%;bottom:0%">sweet</span>
-        <span class="word" style="left:-12%;top:42%">sunny</span>
+        <span class="word" style="left:-16%;top:2%">kind</span>
+        <span class="word" style="right:-16%;top:0%">funny</span>
+        <span class="word" style="right:-22%;top:38%">brave</span>
+        <span class="word" style="right:-14%;bottom:2%">gorgeous</span>
+        <span class="word" style="left:-14%;bottom:-2%">sweet</span>
+        <span class="word" style="left:-20%;top:40%">sunny</span>
       </div>
       <p class="cap">make a wish, it's already coming true</p>
     </div>
@@ -401,12 +403,6 @@ body{
     <li>Tap “There's more here” for songs, photos, letter and cake.</li>
     <li>Music: tap the pill on top to play / pause.</li>
   </ol>
-</div>
-<div class="pop" id="notePop">
-  <button class="close">×</button>
-  <h3>for Ami</h3>
-  <p>every file in here is yours. the songs, the photos, the letter — all of it.</p>
-  <p>happy birthday.</p>
 </div>
 
 <script>
@@ -549,7 +545,6 @@ function bindPop(btn, pop){
   document.addEventListener("click", e => { if (!p.contains(e.target)) p.classList.remove("show"); });
 }
 bindPop("helpBtn","helpPop");
-bindPop("moreBtn","notePop");
 
 sync();
 </script>
