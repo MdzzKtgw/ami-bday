@@ -112,7 +112,7 @@ body{
 
 /* ---------- 7 hub ---------- */
 #s-hub{background:#A9DCEB}
-.hubbg{position:absolute;inset:0;background:url("assets/scene_pixel.png") center/cover no-repeat;
+.hubbg{position:absolute;inset:0;background:url("assets/hub_bg.png") center/cover no-repeat;
   filter:saturate(.85) brightness(1.02);image-rendering:pixelated}
 .hubbg::after{content:"";position:absolute;inset:0;background:rgba(240,235,225,.45)}
 .hub{position:relative;display:flex;gap:clamp(14px,4vw,52px);z-index:2}
@@ -142,11 +142,13 @@ body{
 @keyframes spin{to{transform:rotate(360deg)}}
 
 /* ---------- 9 photos ---------- */
-.photobook{width:min(92vw,880px);padding:22px}
+.photobook{width:min(92vw,880px);padding:22px;max-height:calc(100vh - 146px);overflow:hidden;display:flex;flex-direction:column}
 .pg-title{font-family:"Press Start 2P";font-size:11px;text-align:right;color:#4a3630;margin:0 0 14px}
-.pg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.pg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;flex:1;min-height:0}
+.polar{min-height:0;overflow:hidden}
+.polar img{height:calc(100% - 0px)}
 .polar{padding:8px 8px 22px;box-shadow:3px 3px 0 rgba(42,26,26,.35);position:relative}
-.polar img{width:100%;aspect-ratio:7/5;object-fit:cover;display:block}
+.polar img{width:100%;height:100%;aspect-ratio:7/5;object-fit:cover;display:block}
 .polar em{position:absolute;bottom:4px;left:0;right:0;text-align:center;font-style:normal;
   font-family:"VT323";font-size:18px;color:#5a463c}
 .pg-foot{margin:16px 0 0;font-family:"VT323";font-size:19px;color:#5a463c}
@@ -160,7 +162,7 @@ body{
 
 /* ---------- 11 cake ---------- */
 .cakewrap{position:relative;display:grid;place-items:center;gap:18px}
-.cakewrap img{width:min(40vw,210px);image-rendering:pixelated}
+.cakewrap img{width:min(30vw,170px);image-rendering:pixelated}
 .word{position:absolute;font-family:"Press Start 2P";font-size:9px;color:#5a3a34;
   background:#F5F0E6;border:2px solid var(--line);padding:6px 8px;white-space:nowrap;
   box-shadow:2px 2px 0 rgba(42,26,26,.35);animation:drift 6s ease-in-out infinite}
@@ -338,7 +340,6 @@ body{
   <div class="win photobook">
     <div class="win-bar"><span class="ttl">Ami's Photo Book</span><span class="wc"><i class="backbtn">‹</i><i>×</i></span></div>
     <div class="win-body" style="padding:0;border-top:0">
-      <p class="pg-title">Ami's<br>Photo Book</p>
       <div class="pg-grid">
         <div class="polar" style="transform:rotate(-1.6deg);background:#fff"><img src="assets/polaroid1.jpg" alt=""><em>first one</em></div>
         <div class="polar" style="transform:rotate(1.2deg);background:#fff"><img src="assets/polaroid2.jpg" alt=""><em>that day</em></div>
@@ -366,7 +367,7 @@ body{
 <section class="screen" id="s-cake">
   <div class="win" style="width:min(92vw,700px)">
     <div class="win-bar"><span class="ttl">make a wish</span><span class="wc"><i class="backbtn">‹</i><i>×</i></span></div>
-    <div class="win-body" style="display:grid;place-items:center;gap:14px;padding:34px 20px">
+    <div class="win-body" style="display:grid;place-items:center;gap:12px;padding:26px 20px">
       <div class="cakewrap">
         <img src="assets/cake_big.png" alt="cake">
         <span class="word" style="left:-16%;top:2%">kind</span>
